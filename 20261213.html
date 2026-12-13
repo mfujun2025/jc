@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>卷尺库位怎么规划？ABC 分类与拣货动线_卷尺资讯网</title>
+    <meta name="keywords" content="卷尺库位怎么规划,卷尺仓库库位,卷尺ABC分类,卷尺拣货动线,卷尺库位编码,卷尺货架摆放,卷尺仓储管理">
+    <meta name="description" content="卷尺库位怎么规划？先算 SKU 数量、箱规体积、日均单量三个数，再按出库频次做 ABC 分类，划分收货、存储、拣货、退货、发货五个库区，给出区-排-列-层-位五段编码示例，对比 S 形、U 形与边拣边分三种动线，讲清黄金层、重箱与长尺的摆放规则，附三个复盘指标。">
+    <link rel="canonical" href="https://xn--3lru7r.cn/20261213.html">
+    <script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?d129f1229dfff113638f741bc2eb0f08";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+    </script>
+    <style>
+        * {margin:0;padding:0;box-sizing:border-box;}
+        body {font-family:"Microsoft Yahei",system-ui,sans-serif;background:#f5f7f9;color:#333;line-height:1.8;font-size:16px;}
+        .container{max-width:1100px;margin:0 auto;padding:0 16px;}
+        header{background:#16325c;color:#fff;padding:20px 0;}
+        .header-wrap{display:flex;justify-content:space-between;align-items:center;}
+        .logo{font-size:26px;font-weight:bold;}
+        nav a{color:#fff;text-decoration:none;margin-left:24px;font-size:16px;}
+        nav a:hover{color:#ff9033;}
+        main{background:#fff;padding:30px;border-radius:12px;margin:35px 0;box-shadow:0 1px 6px rgba(0,0,0,0.04);}
+        h1{font-size:24px;margin-bottom:12px;color:#16325c;}
+        .meta{font-size:14px;color:#888;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid #eee;}
+        .back-home-btn{display:inline-block;background:#16325c;color:#fff;text-decoration:none;padding:6px 14px;border-radius:6px;font-size:14px;margin-bottom:16px;}
+        .back-home-btn:hover{background:#234880;}
+        .shop-card{margin-bottom:20px;}
+        .shop-card a{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#ff6a00,#ff4400);color:#fff;text-decoration:none;padding:14px 20px;border-radius:10px;font-size:16px;font-weight:bold;box-shadow:0 2px 8px rgba(255,68,0,0.25);}
+        .shop-card a:hover{background:linear-gradient(135deg,#ff7722,#ff5511);}
+        .shop-card .shop-icon{font-size:20px;margin-right:8px;}
+        .shop-card .shop-name{flex:1;}
+        .shop-card .shop-arrow{font-size:18px;}
+        h2{font-size:20px;margin:28px 0 16px;color:#16325c;}
+        p{margin-bottom:16px;}
+        table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;}
+        th,td{border:1px solid #ddd;padding:8px 10px;text-align:center;}
+        th{background:#16325c;color:#fff;}
+        tr:nth-child(even){background:#f8f9fa;}
+        ul{margin:0 0 16px 22px;}
+        li{margin-bottom:8px;}
+        footer{background:#222;color:#aaa;text-align:center;padding:30px 0;font-size:14px;margin-top:40px;}
+        @media screen and (max-width:600px){
+            .header-wrap{flex-wrap:wrap;row-gap:6px;}
+            .logo{font-size:18px;}
+            nav{display:flex;flex-wrap:wrap;justify-content:flex-end;}
+            nav a{margin-left:10px;font-size:13px;padding:6px 0;}
+        }
+    </style>
+<link rel="stylesheet" href="/assets/wechat-cta.css">
+</head>
+<body>
+<header>
+    <div class="container header-wrap">
+        <div class="logo">卷尺资讯网</div>
+        <nav>
+            <a href="https://xn--3lru7r.cn/index.html">首页</a>
+            <a href="https://xn--3lru7r.cn/news.html">卷尺资讯科普</a>
+            <a href="https://xn--3lru7r.cn/tape-generator.html">卷尺面板生成器</a>
+        </nav>
+    </div>
+</header>
+<div class="container">
+    <main>
+<a class="back-home-btn" href="https://xn--3lru7r.cn/index.html">←返回首页</a>
+<div class="shop-card">
+<a href="https://shop36021182.taobao.com" onclick="return openTaobaoShop(event)">
+<span class="shop-icon">🛒</span>
+<span class="shop-name">淘宝店铺：尺行天下—工业钢卷尺厂家直销</span>
+<span class="shop-arrow">→</span>
+</a>
+</div>
+<h1>卷尺库位怎么规划？ABC分类与拣货动线</h1>
+<div class="meta">发布时间：2026-12-13</div>
+<p>仓库里几千把卷尺，规格从两米到五十米，找一把要翻三个箱子。卷尺库位怎么规划，说到底是让常用的货离人近、让拣货的人少走路。下面按算量、分类、编码、动线、标识五步讲。</p>
+
+<h2>一、先算三个量，再动货架</h2>
+<p>规划前先算三个数：SKU数量、单箱体积与重量、日均出库单量。三个数决定要几个库区、货架几层、通道多宽，凭感觉拍板，多半要返工。</p>
+<p>卷尺的SKU看着不多，实际按长度、宽度、刻度、包装一组合就上百个：三米、五米、十米，十九毫米与二十五毫米，公制与公英制，纸卡与塑盒。先把在售SKU列全，再按动销排序，别凭印象。</p>
+<p>通道宽度按搬运方式定。纯人工拣货一点二米够转身，用手动液压车要一点八米，叉车作业留二点五米以上。宽度定错，货架就得拆了重排。卷尺库位怎么规划，先把这三个量写在一张纸上，再谈货架怎么买。</p>
+
+<h2>二、ABC分类：按出库频次，不按单价</h2>
+<p>分类标准常用两个：出库频次和出库金额。卷尺单价低，按金额分容易失真，按频次更实用。</p>
+<table>
+<tr><th>类别</th><th>SKU占比</th><th>出库行占比</th><th>摆放位置</th></tr>
+<tr><td>A类</td><td>约20%</td><td>约70%</td><td>拣货区最近，整箱加散件双库位</td></tr>
+<tr><td>B类</td><td>约30%</td><td>约20%</td><td>中部货架，单库位</td></tr>
+<tr><td>C类</td><td>约50%</td><td>约10%</td><td>远端或顶层，按箱存放</td></tr>
+</table>
+<p>A类给双库位：整箱放存储区、散件放拣货面，补货一次管一天，拣货不用拆箱。卷尺的A类通常是五米和十米的常规款，B类是三十米皮尺和礼盒，C类是五十米、特殊刻度与配件。</p>
+<p>分类每季度复核一次。新品上架三个月后重新排队，卖不动的往下沉，冲上来的补进黄金层。卷尺库位怎么规划，分类不准，后面全白做。</p>
+
+<h2>三、五个库区，面积怎么分</h2>
+<p>一个转得开的仓库至少五个区：收货待检、存储、拣货、退货、发货暂存。日均两百单以下，拣货区占三成、存储区占四成，剩下三成给收货、退货和发货。五个区按货物流动顺序排：收货、待检、存储、拣货、发货，退货区放在出口侧，避免二次搬运。</p>
+<p>收货区要放得下一天的进货。卷尺一箱四十到六十把，日进二十箱就要留出两三平方米的暂存位。退货区单独隔开，退回的货先检后入，别和正品混放。</p>
+<p>发货暂存区按线路分格，快递、专线、自提各一格，格子上贴当日单量，装车按格取货，少走回头路。</p>
+
+<h2>四、库位编码：五段码，一眼定位</h2>
+<p>编码越简单越好记。推荐五段：区-排-列-层-位，例如A-03-05-2-1，念出来就是A区三排五列二层一位，新人听一遍能找。编码别用中文和空格，系统导入容易乱码；层号和位号各用一位数字，超过九层再进位。</p>
+<p>编码贴在货架横梁和库位正面两个位置，高度与视线齐平。只贴一处，货架一挪就找不到；贴得太高，拣货员要抬头。</p>
+<p>系统里的库位名和现场标签必须一字不差。改造货架时先改系统再换标签，反过来会乱一周，拣货单指到空位，人只能凭记忆找货。</p>
+
+<h2>五、拣货动线：三种走法怎么选</h2>
+<p>日单五十以下，U形动线够用，进出一侧，一人一车走一圈。日单两百以上，S形按排穿越，拣货单按库位排序，避免来回折返。多品订单占比高，改成边拣边分，一人推车带多个周转筐，按订单格口投放，省掉二次分拣。拣货顺序按ABC分区排，A区放在动线起点，最后一站靠近打包台，拣完直接打包。</p>
+<p>动线最怕回头路。拣货单按区、排、列、层升序打印，拣货员顺着走，一趟少走三成路。这条不用花钱，改个打印顺序就见效。</p>
+<p>通道尽头留缓冲区，别让拣货车在拐角排队。宽货架配窄通道、窄货架配宽通道，混着排，动线一定打结。</p>
+
+<h2>六、黄金层给谁：高度与重量</h2>
+<p>货架二三层是黄金层，离地零点八到一点六米，取放不用弯腰也不用踮脚。A类散件放黄金层，C类放顶层和底层，这条能把拣货时间压下一到两成。</p>
+<p>重箱在下。十米以上整箱卷尺单箱二十公斤上下，放底层；五十米皮尺盘大，单独用宽层板，别硬塞标准层。</p>
+<p>长尺立放。三十米、五十米皮尺卷径大，卧放会压出死褶，做立式挂架或斜插槽，取的时候顺方向抽，尺带不打结。同一规格不同长度不要上下层混放，取错一把就是一个差评，标签上加一条色带区分长度。</p>
+
+<h2>七、标识与看板：三件事做到位</h2>
+<p>一是地面划线，通道、暂存、禁放三个颜色，线宽十厘米，拐角画圆弧，推车不会蹭货架。二是库位标签，白底黑字，字号不小于五厘米，加二维码，扫码即查库存，纸质标签三个月就翘边，改用耐磨材质。</p>
+<p>三是看板，写当日到货、待发、缺货三项，放在拣货入口。看板不更新等于没有，要求每两小时擦写一次，谁当班谁签。标签三个月一换，脱落的当场补贴，掉一张标签，下次盘点就多一处差异。卷尺库位怎么规划，标识是最后一公里。</p>
+
+<h2>八、三个指标与落地顺序</h2>
+<p>卷尺库位怎么规划，复盘看三个数：拣货行走距离、库位准确率、单均拣货时间。行走距离按拣货单库位跨度估，准确率靠抽盘，单均时间用秒表抽测十单取中位。指标每月对比一次，两月没改善再调布局。</p>
+<p>落地别一次改完。先做ABC分类和拣货单排序，两周见效；再调货架高度与黄金层，一个月；最后改编码和标签，放在盘库后做，避免一边改一边乱。卷尺库位怎么规划，顺序对了，不停业也能改。</p>
+<p>需要一版库位编码表和ABC分类模板，可到淘宝店铺看现货规格与箱规；把SKU数量、日均单量、库区面积发到微信，回一份库位规划草案。盘点口径见<a href="https://xn--3lru7r.cn/20261212.html">卷尺仓库盘点怎么做</a>，备货节奏见<a href="https://xn--3lru7r.cn/20261210.html">卷尺年货节怎么备货</a>。</p>
+
+<div class="wx-cta" id="wx-cta">
+<div class="wx-cta__card">
+<div class="wx-cta__icon" aria-hidden="true">💬</div>
+<div class="wx-cta__copy">
+<p class="wx-cta__title">库位不会编？加微信要一版编码表</p>
+<p class="wx-cta__desc">发SKU数量、日均单量与库区面积，回一份库位规划与ABC分类表。</p>
+</div>
+<div class="wx-cta__act">
+<span class="wx-cta__label">微信号</span>
+<button class="wx-cta__id" type="button" data-wx="mfujun" aria-label="复制微信号 mfujun">
+<span class="wx-cta__id-txt">mfujun</span>
+<span class="wx-cta__id-tag">复制</span>
+</button>
+</div>
+<p class="wx-cta__tip">加好友请备注「SKU数量+日均单量」，可直接对接</p>
+<p class="wx-cta__hint">点按钮即可复制微信号；若未复制成功，长按上方「mfujun」手动选中。</p>
+</div>
+</div>
+</main>
+</div>
+<footer>
+    <div class="container">
+        <p>© 2026 卷尺资讯网 | 钢卷尺科普、选型、保养知识分享</p>
+    </div>
+</footer>
+<script>
+function openTaobaoShop(e){
+    e.preventDefault();
+    var ua = navigator.userAgent;
+    var shopUrl = 'https://shop36021182.taobao.com';
+    if(!/Android|iPhone|iPad|iPod/i.test(ua)){
+        window.open(shopUrl, '_blank');
+        return false;
+    }
+    if(/MicroMessenger/i.test(ua)){
+        alert('请点击右上角「...」，选择「在浏览器打开」即可进入淘宝店铺');
+        return false;
+    }
+    window.location.href = shopUrl;
+    return false;
+}
+</script>
+<script defer src="/assets/wechat-cta.js"></script>
+<!-- 企业微信客服悬浮按钮 -->
+<style>
+.wecom-kf-fab{position:fixed;right:18px;bottom:40px;z-index:9999;display:flex;align-items:center;gap:8px;background:#07c160;color:#fff;padding:12px 18px;border-radius:40px;box-shadow:0 4px 16px rgba(7,193,96,0.4);cursor:pointer;font-size:15px;font-weight:bold;text-decoration:none;transition:all 0.2s;}
+.wecom-kf-fab:hover{background:#06ad56;transform:translateY(-2px);box-shadow:0 6px 20px rgba(7,193,96,0.5);}
+.wecom-kf-fab .kf-icon{font-size:20px;line-height:1;}
+@media(max-width:600px){.wecom-kf-fab{right:12px;bottom:24px;padding:10px 14px;font-size:14px;}}
+</style>
+<a class="wecom-kf-fab" href="javascript:void(0)" onclick="openWecomKf(event)"><span class="kf-icon">💬</span>在线客服</a>
+<script>
+function openWecomKf(e){e.preventDefault();window.open('https://work.weixin.qq.com/kfid/kfc940c0b7f6fc71eb5','_blank');}
+</script>
+</body>
+</html>
